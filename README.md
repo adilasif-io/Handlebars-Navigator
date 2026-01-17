@@ -4,7 +4,7 @@
 
 ## Features
 
-- **Navigate with Ease:** Quickly jump to the definition of Handlebars partials, by simply CTRL + Click on the Partial. Ex: _{{>_partial-name}}_.
+- **Navigate with Ease:** Quickly jump to the definition of Handlebars partials, by simply CTRL + Click on the Partial. Ex: _{{>_partial-name}}_. If a partial is missing, it will be created automatically.
 
 - **Handlebars Highlighting:** Tailored support for Handlebars syntax, highlighting the handlebar mustaches and the partial names.
 
