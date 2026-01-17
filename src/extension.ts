@@ -269,7 +269,7 @@ class PartialSymbolProvider implements vscode.DefinitionProvider {
         }
 
         const partialsRoot = path.join(rootPath, 'src', 'partials');
-        const htmlFilePath = findPartialFile(partialsRoot, partialName);
+        const htmlFilePath = findOrCreatePartialFile(partialsRoot, partialName);
 
         if (htmlFilePath) {
             const location = new vscode.Location(vscode.Uri.file(htmlFilePath), new vscode.Position(0, 0));
@@ -278,6 +278,21 @@ class PartialSymbolProvider implements vscode.DefinitionProvider {
 
         return undefined;
     }
+}
+
+function findOrCreatePartialFile(directory: string, partialName: string): string | undefined {
+    if (!fs.existsSync(directory)) {
+        fs.mkdirSync(directory, { recursive: true });
+    }
+
+    const foundPath = findPartialFile(directory, partialName);
+    if (foundPath) {
+        return foundPath;
+    }
+
+    const htmlFilePath = path.join(directory, `${partialName}.html`);
+    fs.writeFileSync(htmlFilePath, '');
+    return htmlFilePath;
 }
 
 function findPartialFile(directory: string, partialName: string): string | undefined {
